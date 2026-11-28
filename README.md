@@ -15,7 +15,7 @@
 
 1. 安装 CodexBar 和 SwiftBar。用 CodexBar 自己的设置打开 **Codex** 和 **DeepSeek**，完成 Codex 登录，并在 DeepSeek 提供商设置里加入自己的 API 密钥。菜单栏使用分开的提供商图标。Codex 选会话或周剩余百分比，DeepSeek 选余额。详见 [菜单栏布局](https://github.com/steipete/CodexBar/blob/main/docs/ui.md) 和 [DeepSeek 提供商](https://github.com/steipete/CodexBar/blob/main/docs/deepseek.md)。
 2. 下载或克隆本仓库，在仓库目录运行 `./build.sh`。需要 Xcode 命令行工具（可用 `xcode-select --install` 安装）。把生成的 `build/GPT Quota Countdown.app` 移到「应用程序」并打开。需要开机启动，可将它加入 macOS 的登录项。
-3. 把 `deepseek/deepseek-pricing.1m.sh` 放进 SwiftBar 的插件文件夹，保留可执行权限，刷新 SwiftBar。红色双硬币表示峰时，绿色单硬币表示闲时。默认显示**本地时区的下次切换时刻**，只在峰谷边界重绘。要显示随时间变化的倒计时，把脚本顶部 `display=${DEEPSEEK_SWITCH_FORMAT:-time}` 的默认值从 `time` 改为 `countdown`，再刷新插件。
+3. 把 `deepseek/deepseek-pricing.1m.sh` 放进 SwiftBar 的插件文件夹，保留可执行权限，刷新 SwiftBar。红色双硬币表示峰时，绿色单硬币表示闲时。默认显示**本地时区的下次切换时刻**，在峰谷边界或本地午夜日期标签发生变化时重绘。要显示随时间变化的倒计时，把脚本顶部 `display=${DEEPSEEK_SWITCH_FORMAT:-time}` 的默认值从 `time` 改为 `countdown`，再刷新插件。
 4. 按住 Command 拖动菜单栏图标，按上面的顺序排列。
 
 ## 数据与计时

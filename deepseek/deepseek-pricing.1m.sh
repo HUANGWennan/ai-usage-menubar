@@ -145,6 +145,13 @@ while :; do
             # Update only when the displayed minute or price state changes.
             tick=$(((remaining - 1) % 60 + 1))
             remaining=$tick
+        elif [ "$switch_day" != "$today" ]; then
+            # The displayed day label can change before the pricing boundary.
+            midnight_epoch=$(/bin/date -r "$now" -v+1d -v0H -v0M -v0S '+%s')
+            until_midnight=$((midnight_epoch - now))
+            if [ "$until_midnight" -gt 0 ] && [ "$until_midnight" -lt "$remaining" ]; then
+                remaining=$until_midnight
+            fi
         fi
         /bin/sleep "$remaining" &
         sleep_pid=$!
